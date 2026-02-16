@@ -2,9 +2,33 @@ import streamlit as st
 from deep_translator import GoogleTranslator
 import PyPDF2
     
+ui_text = {
+    'English': {
+        'title':"Dual Translator",
+        'select_source':"Source Language",
+        'select_target':"Target Languages",
+        'input_subheader':"Input in",
+        'input_label':"Enter the text...",
+        'button_trans':"Tanslate",
+    },
+    'Korean': {
+        'title':"다중 언어 번역기",
+        'select_source':"입력 언어 선택",
+        'select_target':"출력 언어 선택",
+        'input_subheader':"로 입력",
+        'input_label':"번역할 내용을 입력하세요.",
+        'button_trans':"번역하기",
+    }
+    
+}
 
-st.set_page_config(page_title="Dual Translator", layout='wide')
-st.title("Dual Translator")
+with st.sidebar:
+    site_lang = st.radio("Site Language / 언어 설정",  ['English', 'Korean'])
+
+text = ui_text[site_lang]
+
+st.set_page_config(page_title=text['title'], layout='wide')
+st.title(text['title'])
 lang_dict = {
     'French': 'fr',
     'English':'en',
@@ -29,6 +53,7 @@ lang_dict = {
 # source_code = lang_dict[source_lang_name]
 
 
+
 def translate_text(text, src, dest):
     try:
         translator = GoogleTranslator(source=src, target=dest)
@@ -42,7 +67,7 @@ with col1:
     header_placeholder = st.empty()
 
     source_lang_name = st.selectbox(
-        "Source Language",
+        text['select_source'],
         list(lang_dict.keys())
     )
     
